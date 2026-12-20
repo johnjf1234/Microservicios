@@ -1,0 +1,476 @@
+{
+  "info": {
+    "name": "Biblioteca Digital - Microservicios (Semana 2)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "catalogo",
+      "value": "http://localhost:8091"
+    },
+    {
+      "key": "prestamos",
+      "value": "http://localhost:8092"
+    },
+    {
+      "key": "miembros",
+      "value": "http://localhost:8093"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. API Gateway",
+      "item": [
+        {
+          "name": "Health del gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. svc-catalogo via Gateway (/api/catalogo/)",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/catalogo/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "catalogo",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET todos los libros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/catalogo/",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "catalogo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET libro (ejecutar 2 veces: BD -> CACHE)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/catalogo/978-3-16-148410-0",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "catalogo",
+                "978-3-16-148410-0"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/api/catalogo/",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "catalogo"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"978-0-7432-7356-5\",\n  \"titulo\": \"El Principito\",\n  \"autor\": \"Antoine de Saint-Exupéry\",\n  \"genero\": \"Fábula\",\n  \"anioPublicacion\": 1943,\n  \"copiasTotales\": 4,\n  \"copiasDisponibles\": 4\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. svc-prestamos via Gateway (/api/prestamos/)",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/prestamos/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "prestamos",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET todos los préstamos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/prestamos/",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "prestamos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET préstamo (ejecutar 2 veces: BD -> CACHE)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/prestamos/PRE-1780676532330",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "prestamos",
+                "PRE-1780676532330"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST préstamo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/api/prestamos/",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "prestamos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"978-3-16-148410-0\",\n  \"miembroId\": \"M001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT devolver préstamo (invalida caché)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/prestamos/PRE-1780676532330/devolver",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "prestamos",
+                "PRE-1780676532330",
+                "devolver"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. svc-miembros via Gateway (/api/miembros/)",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/miembros/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "miembros",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET todos los miembros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/miembros/",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "miembros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET miembro (ejecutar 2 veces: BD -> CACHE)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/api/miembros/M001",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "miembros",
+                "M001"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST miembro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/api/miembros/",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "api",
+                "miembros"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Alexander Patiño\",\n  \"email\": \"alexander.patino@uisrael.edu.ec\",\n  \"tipoMiembro\": \"ESTUDIANTE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Pruebas directas por puerto",
+      "item": [
+        {
+          "name": "svc-catalogo :8091 GET libro",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/libros/978-3-16-148410-0",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "libros",
+                "978-3-16-148410-0"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"{{catalogo}}\""
+            }
+          }
+        },
+        {
+          "name": "svc-catalogo :8091 POST libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{catalogo}}/libros",
+              "host": [
+                "{{catalogo}}"
+              ],
+              "path": [
+                "libros"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"978-0-14-118776-1\",\n  \"titulo\": \"1984\",\n  \"autor\": \"George Orwell\",\n  \"genero\": \"Distopía\",\n  \"anioPublicacion\": 1949,\n  \"copiasTotales\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "svc-prestamos :8092 GET préstamo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/prestamos/PRE-1780676532331",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "prestamos",
+                "PRE-1780676532331"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"{{prestamos}}\""
+            }
+          }
+        },
+        {
+          "name": "svc-prestamos :8092 POST préstamo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{prestamos}}/prestamos",
+              "host": [
+                "{{prestamos}}"
+              ],
+              "path": [
+                "prestamos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"978-84-376-0494-7\",\n  \"miembroId\": \"M002\"\n}"
+            }
+          }
+        },
+        {
+          "name": "svc-miembros :8093 GET miembro",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/miembros/M002",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "miembros",
+                "M002"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"{{miembros}}\""
+            }
+          }
+        },
+        {
+          "name": "svc-miembros :8093 POST miembro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{miembros}}/miembros",
+              "host": [
+                "{{miembros}}"
+              ],
+              "path": [
+                "miembros"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis Pérez\",\n  \"email\": \"luis.perez@gmail.com\",\n  \"tipoMiembro\": \"EXTERNO\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

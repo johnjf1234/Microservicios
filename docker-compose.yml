@@ -1,0 +1,81 @@
+services:
+
+  # ---------- Caché compartida ----------
+  redis:
+    image: redis:7-alpine
+    container_name: biblioteca-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - biblioteca-net
+
+  # ---------- Microservicios ----------
+  svc-catalogo:
+    build: ./svc-catalogo
+    container_name: svc-catalogo
+    restart: on-failure
+    ports:
+      - "8091:8091"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - biblioteca-net
+
+  svc-prestamos:
+    build: ./svc-prestamos
+    container_name: svc-prestamos
+    restart: on-failure
+    ports:
+      - "8092:8092"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - biblioteca-net
+
+  svc-miembros:
+    build: ./svc-miembros
+    container_name: svc-miembros
+    restart: on-failure
+    ports:
+      - "8093:8093"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - biblioteca-net
+
+  # ---------- API Gateway ----------
+  gateway:
+    image: nginx:alpine
+    container_name: api-gateway
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - svc-catalogo
+      - svc-prestamos
+      - svc-miembros
+    networks:
+      - biblioteca-net
+
+networks:
+  biblioteca-net:
+    driver: bridge

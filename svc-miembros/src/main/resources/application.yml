@@ -1,0 +1,25 @@
+server:
+  servlet:
+    encoding:
+      force: true   # responde con charset=UTF-8 (tildes correctas)
+  port: 8093
+
+spring:
+  mvc:
+    servlet:
+      load-on-startup: 1   # inicializa Spring MVC al arrancar, no en la 1ª petición
+  application:
+    name: svc-miembros
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# Configuración del patrón de caché (miembros: 120 segundos)
+cache:
+  ttl-segundos: 120
+  prefijo: "miembros:miembro:"
+
+# Latencia simulada de la "base de datos" (ms)
+db:
+  latencia-ms: 80

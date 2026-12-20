@@ -1,0 +1,29 @@
+server:
+  servlet:
+    encoding:
+      force: true   # responde con charset=UTF-8 (tildes correctas)
+  port: 8092
+
+spring:
+  mvc:
+    servlet:
+      load-on-startup: 1   # inicializa Spring MVC al arrancar, no en la 1ª petición
+  application:
+    name: svc-prestamos
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# Configuración del patrón de caché
+cache:
+  ttl-segundos: 60
+  prefijo: "prestamos:prestamo:"
+
+# Latencia simulada de la "base de datos" (ms)
+db:
+  latencia-ms: 80
+
+# Días de plazo para devolver un libro
+prestamo:
+  dias-plazo: 14
